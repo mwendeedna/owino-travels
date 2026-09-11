@@ -95,43 +95,38 @@
 
                     <div class="contact-form" id="quote-form">
 
-                        <form>
+                        <form id="quoteForm">
 
-                            <input type="text" placeholder="Full Name" required>
+                            <input type="text" name="fullName" placeholder="Full Name" required>
 
-                            <input type="text" placeholder="Company (Optional)">
+                            <input type="text" name="company" placeholder="Company (Optional)">
 
-                            <input type="email" placeholder="Email Address" required>
+                            <input type="email" name="email" placeholder="Email Address" required>
 
-                            <input type="tel" placeholder="Phone Number" required>
+                            <input type="tel" name="phone" placeholder="Phone Number" required>
 
-                            <select>
+                            <select name="service" required>
 
-                                <option>Select a Service</option>
-
-                                <option>Airport Transfer</option>
-
-                                <option>Executive Chauffeur</option>
-
-                                <option>Conference Transport</option>
-
-                                <option>Private Hire</option>
-
-                                <option>Long Distance Travel</option>
+                                <option value="">Select a Service</option>
+                                <option value="Airport Transfer">Airport Transfer</option>
+                                <option value="Executive Chauffeur">Executive Chauffeur</option>
+                                <option value="Conference Transport">Conference Transport</option>
+                                <option value="Private Hire">Private Hire</option>
+                                <option value="Long Distance Travel">Long Distance Travel</option>
 
                             </select>
 
-                            <input type="date">
+                            <input type="date" name="travelDate">
 
-                            <input type="text" placeholder="Pick-up Location">
+                            <input type="text" name="pickupLocation" placeholder="Pick-up Location">
 
-                            <input type="text" placeholder="Destination">
+                            <input type="text" name="destination" placeholder="Destination">
 
-                            <input type="number" placeholder="Number of Passengers">
+                            <input type="number" name="passengers" placeholder="Number of Passengers">
 
-                            <textarea rows="5" placeholder="Tell us more about your journey..."></textarea>
+                            <textarea name="message" rows="5" placeholder="Tell us more about your journey..."></textarea>
 
-                            <button class="btn btn-primary">
+                            <button type="submit" class="btn btn-primary">
                                 Request Quote
                             </button>
 
