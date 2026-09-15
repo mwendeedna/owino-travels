@@ -1936,3 +1936,369 @@ footer {
 
     }
 }
+
+/* ========================================
+   TESTIMONIALS
+   ======================================== */
+
+#testimonials {
+    padding: 90px 0;
+    overflow: hidden;
+}
+
+.testimonials-header {
+    max-width: 700px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+
+/* Testimonial Stack */
+
+.testimonial-stack {
+    position: relative;
+    width: 100%;
+    max-width: 1300px;
+    height: 450px;
+    margin: 0 auto;
+}
+
+
+/* Base Card */
+
+.testimonial-card {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 620px;
+    height: 430px;
+    box-sizing: border-box;
+    padding: 45px 60px 30px;
+    background: var(--primary);
+    border-radius: 14px;
+    border: 1px solid var(--secondary);
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.20);
+    transform-origin: center center;
+    display: flex;
+    flex-direction: column;
+    transition:
+        transform 0.6s ease,
+        opacity 0.6s ease,
+        box-shadow 0.6s ease;
+}
+
+/* Large Opening Quote */
+
+.testimonial-quote-mark {
+    position: absolute;
+
+    top: 110px;
+    left: 70px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 100px;
+    font-weight: 700;
+    line-height: 1;
+
+    color: var(--accent);
+    opacity: 0.9;
+}
+
+.testimonial-middle .testimonial-quote-mark,
+.testimonial-back .testimonial-quote-mark {
+    top: 75px;
+    left: 45px;
+    font-size: 100px;
+}
+
+.testimonial-middle blockquote,
+.testimonial-back blockquote {
+    padding-left: 65px;
+}
+
+/* Five Star Rating */
+
+.testimonial-rating {
+    margin-bottom: 15px;
+
+    font-size: 16px;
+    letter-spacing: 3px;
+
+    color: var(--accent);
+}
+
+
+/* Testimonial Text */
+
+.testimonial-card blockquote {
+    margin: 0;
+
+    max-width: 570px;
+
+    font-size: 20px;
+    line-height: 1.55;
+    font-weight: 400;
+
+    color: #ffffff;
+
+    padding-left: 80px;
+}
+
+/* Client Information */
+
+.testimonial-author {
+    display: flex;
+    flex-direction: column;
+
+    margin-top: 18px;
+}
+
+.testimonial-author strong {
+    font-size: 15px;
+    color: #ffffff;
+}
+
+.testimonial-author span {
+    margin-top: 5px;
+
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+
+/* ========================================
+   INACTIVE CARDS
+   ======================================== */
+
+.testimonial-middle,
+.testimonial-back {
+    top: 50px;
+
+    width: 500px;
+    height: 320px;
+    min-height: 0;
+
+    box-sizing: border-box;
+    padding: 30px 45px;
+    background: #CBD5E1;
+
+    opacity: 0.9;
+}
+
+
+/* Inactive Card Text */
+
+.testimonial-middle blockquote,
+.testimonial-back blockquote {
+    max-width: 390px;
+
+    font-size: 16px;
+    line-height: 1.45;
+
+    color: var(--primary);
+}
+
+.testimonial-middle .testimonial-rating,
+.testimonial-back .testimonial-rating {
+    margin-bottom: 10px;
+}
+
+.testimonial-middle .testimonial-author,
+.testimonial-back .testimonial-author {
+    margin-top: 12px;
+}
+
+.testimonial-middle .testimonial-author strong,
+.testimonial-back .testimonial-author strong {
+    color: var(--primary);
+}
+
+.testimonial-middle .testimonial-author span,
+.testimonial-back .testimonial-author span {
+    color: #475569;
+}
+
+.testimonial-middle {
+    text-align: right;
+}
+
+.testimonial-middle blockquote {
+    margin-left: auto;
+}
+
+/* ========================================
+   CARD POSITIONS
+   ======================================== */
+
+.testimonial-active {
+    z-index: 3;
+    transform:
+        translateX(-50%) translateY(0) scale(1);
+    opacity: 1;
+}
+
+.testimonial-middle {
+    z-index: 2;
+    transform:
+        translateX(15%) translateY(0) scale(0.94);
+    opacity: 0.9;
+}
+
+.testimonial-back {
+    z-index: 1;
+    transform:
+        translateX(-115%) translateY(0) scale(0.94);
+    opacity: 0.9;
+}
+
+.testimonial-card.testimonial-out {
+    z-index: 0;
+    opacity: 0;
+    transform:
+        translateX(-50%) translateY(-25px) scale(0.92) rotate(-4deg);
+}
+
+/* ========================================
+   CONTROLS
+   ======================================== */
+
+.testimonial-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+
+    margin-top: 25px;
+}
+
+
+.testimonial-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 50%;
+
+    background: transparent;
+
+    font-size: 28px;
+    line-height: 1;
+
+    color: var(--primary);
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+
+.testimonial-btn:hover {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+}
+
+
+/* Dots */
+
+.testimonial-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+.testimonial-dot {
+    width: 7px;
+    height: 7px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #cbd5e1;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+
+.testimonial-dot.active {
+    background: var(--primary);
+    transform: scale(1.4);
+}
+
+
+/* ========================================
+   TESTIMONIALS — MOBILE
+   ======================================== */
+
+@media (max-width: 768px) {
+
+    #testimonials {
+        padding: 70px 0;
+    }
+
+    .testimonial-stack {
+        height: 460px;
+        max-width: 100%;
+    }
+
+    .testimonial-card {
+        width: 82%;
+        min-height: 400px;
+
+        padding: 55px 35px;
+    }
+
+    .testimonial-card blockquote {
+        font-size: 18px;
+        line-height: 1.65;
+    }
+
+    .testimonial-quote-mark {
+        left: 20px;
+        font-size: 68px;
+    }
+
+    /* Mobile inactive cards */
+
+    .testimonial-middle,
+    .testimonial-back {
+        width: 72%;
+        height: 280px;
+
+        min-height: 0;
+
+        padding: 35px 30px;
+    }
+
+    .testimonial-middle blockquote,
+    .testimonial-back blockquote {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .testimonial-middle {
+        transform:
+
+            translateX(20%) translateY(0) scale(0.94);
+    }
+
+    .testimonial-back {
+        transform:
+            translateX(-120%) translateY(0) scale(0.94);
+    }
+
+}

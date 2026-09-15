@@ -57,7 +57,7 @@ backToTop.addEventListener("click", () => {
 
 const quoteForm = document.getElementById("quoteForm");
 
-quoteForm.addEventListener("submit", (event) => {
+quoteForm?.addEventListener("submit", (event) => {
 
     event.preventDefault();
 
@@ -108,3 +108,138 @@ quoteForm.addEventListener("submit", (event) => {
     });
 
 });
+
+/* =========================================================
+   TESTIMONIAL CAROUSEL
+   ========================================================= */
+
+const testimonialStack = document.querySelector(".testimonial-stack");
+
+if (testimonialStack) {
+
+    const testimonialCards = Array.from(
+        testimonialStack.querySelectorAll(".testimonial-card")
+    );
+
+    const testimonialDots = Array.from(
+        document.querySelectorAll(".testimonial-dot")
+    );
+
+    const prevButton = document.querySelector(".testimonial-prev");
+    const nextButton = document.querySelector(".testimonial-next");
+
+    let currentIndex = 0;
+    let autoRotate;
+
+    function updateTestimonials() {
+
+        testimonialCards.forEach((card, index) => {
+
+            card.classList.remove(
+                "testimonial-active",
+                "testimonial-middle",
+                "testimonial-back",
+                "testimonial-out"
+            );
+
+            const position =
+                (index - currentIndex + testimonialCards.length)
+                % testimonialCards.length;
+
+            if (position === 0) {
+                card.classList.add("testimonial-active");
+            }
+
+            else if (position === 1) {
+                card.classList.add("testimonial-middle");
+            }
+
+            else if (position === 2) {
+                card.classList.add("testimonial-back");
+            }
+
+            else {
+                card.classList.add("testimonial-out");
+            }
+
+        });
+
+        testimonialDots.forEach((dot, index) => {
+            dot.classList.toggle(
+                "active",
+                index === currentIndex
+            );
+        });
+    }
+
+    function goToNextTestimonial() {
+        currentIndex =
+            (currentIndex + 1) % testimonialCards.length;
+
+        updateTestimonials();
+    }
+
+    function goToPreviousTestimonial() {
+        currentIndex =
+            (currentIndex - 1 + testimonialCards.length)
+            % testimonialCards.length;
+
+        updateTestimonials();
+    }
+
+    function startAutoRotation() {
+
+        clearInterval(autoRotate);
+
+        autoRotate = setInterval(
+            goToNextTestimonial,
+            6000
+        );
+    }
+
+    function stopAutoRotation() {
+        clearInterval(autoRotate);
+    }
+
+    nextButton?.addEventListener(
+        "click",
+        () => {
+            goToNextTestimonial();
+            startAutoRotation();
+        }
+    );
+
+    prevButton?.addEventListener(
+        "click",
+        () => {
+            goToPreviousTestimonial();
+            startAutoRotation();
+        }
+    );
+
+    testimonialDots.forEach((dot, index) => {
+
+        dot.addEventListener("click", () => {
+
+            currentIndex = index;
+
+            updateTestimonials();
+            startAutoRotation();
+
+        });
+
+    });
+
+    testimonialStack.addEventListener(
+        "mouseenter",
+        stopAutoRotation
+    );
+
+    testimonialStack.addEventListener(
+        "mouseleave",
+        startAutoRotation
+    );
+
+    updateTestimonials();
+    startAutoRotation();
+}
